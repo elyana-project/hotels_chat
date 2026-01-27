@@ -1,0 +1,156 @@
+{
+  "common": {
+    "dashboard": "Dashboard",
+    "settings": "Settings",
+    "table": "Table",
+    "logout": "Logout",
+    "login": "Login",
+    "username": "Username",
+    "password": "Password",
+    "welcome": "Welcome",
+    "home": "Home",
+    "language": "Language",
+    "notifications": "Notifications",
+    "noNotifications": "No notifications",
+    "success": "Success",
+    "done": "Done",
+    "create": "Create",
+    "cancel": "Cancel",
+    "refresh": "Refresh"
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "models": "AI Models",
+    "chat": "AI Chat",
+    "apiKeys": "API Keys",
+    "requests": "Request History",
+    "billing": "Billing",
+    "referral": "Referral",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcomeMessage": "Welcome, {{name}}! Here's your API usage overview",
+    "filters": {
+      "7days": "7 days",
+      "30days": "30 days",
+      "90days": "90 days"
+    },
+    "promo": {
+      "title": "Try Freestyling – a new way to create images and videos with AI",
+      "subtitle": "Imagine, create and bring your ideas to life.",
+      "button": "Try Now"
+    },
+    "stats": {
+      "currentBalance": "Current Balance",
+      "spent": "Spent",
+      "tokensUsed": "Tokens Used",
+      "apiRequests": "API Requests"
+    },
+    "charts": {
+      "usageByDay": "Usage by Day",
+      "costByDay": "Cost by Day"
+    }
+  },
+  "models": {
+    "title": "AI Models",
+    "filters": {
+      "all": "All Models",
+      "text": "Text > Text",
+      "image": "Text > Image",
+      "video": "Text > Video",
+      "audio": "Text > Audio"
+    },
+    "details": {
+      "provider": "Provider",
+      "contextWindow": "Context Window"
+    },
+    "sidebar": {
+      "inputPrice": "Input Price"
+    },
+    "connect": "Connect Model"
+  },
+  "chat": {
+    "title": "AI Chat",
+    "newChat": "New Chat",
+    "startNewChat": "Start a new chat",
+    "askQuestion": "Ask any question to the AI",
+    "typeMessage": "Type your message...",
+    "noChats": "No chats"
+  },
+  "apiKeys": {
+    "title": "API Keys",
+    "create": "Create new key",
+    "noKeys": "You don't have any API keys yet",
+    "name": "Key Name",
+    "lastUsed": "Last Used",
+    "actions": "Actions",
+    "copied": "Copied!",
+    "columns": {
+      "requests": "Requests",
+      "cost": "Cost"
+    },
+    "createModalTitle": "Create New API Key",
+    "enterName": "Enter a name for your key",
+    "keyNamePlaceholder": "e.g. My Production App",
+    "successModalTitle": "Save your API key",
+    "successModalDesc": "Please copy and save this key securely. You won't be able to see it again.",
+    "deleteConfirmTitle": "Revoke this API key?",
+    "deleteConfirmDesc": "This action cannot be undone. All requests using this key will stop working.",
+    "revoke": "Revoke",
+    "copy": "Copy"
+  },
+  "requests": {
+    "title": "Request History",
+    "totalRequests": "Total Requests",
+    "searchPlaceholder": "Search by endpoint...",
+    "filterStatus": "All statuses",
+    "method": "Method",
+    "endpoint": "Endpoint",
+    "model": "Model",
+    "status": "Status",
+    "latency": "Latency",
+    "time": "Time",
+    "viewDetails": "View Details"
+  },
+  "billing": {
+    "title": "Billing",
+    "balance": "Organization Balance",
+    "legalPayments": {
+      "title": "Legal Entity Payments",
+      "description": "We accept payments from legal entities via bank transfer.",
+      "contactSupport": "Contact Manager",
+      "features": {
+        "docs": "Full Document Package",
+        "bankTransfer": "Bank Transfer",
+        "personalManager": "Personal Manager"
+      }
+    },
+    "history": {
+      "title": "Payment History",
+      "date": "Date",
+      "amount": "Amount",
+      "status": "Status",
+      "method": "Payment Method",
+      "invoice": "Invoice"
+    },
+    "status": {
+      "success": "Success",
+      "pending": "Processing",
+      "failed": "Failed"
+    },
+    "methods": {
+      "card": "Bank Card",
+      "invoice": "Invoice"
+    }
+  },
+  "referral": {
+    "title": "Referral Program"
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "security": "Security",
+    "notifications": "Notifications"
+  }
+}
