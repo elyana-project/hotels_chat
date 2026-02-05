@@ -1,0 +1,201 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Hotel {
+  id             String         @id @default(uuid())
+  name           String
+  description    String?
+  address        String?
+  city           String?
+  country        String?
+  phone          String?
+  email          String?
+  website        String?
+  checkInTime    String         @default("14:00")
+  checkOutTime   String         @default("12:00")
+  logo           String?
+  images         String[]       @default([])
+  additionalInfo String?
+  commissionPercent Float       @default(4.0)
+  roomCategories RoomCategory[]
+  bookings       Booking[]
+  aiSettings     AISettings?
+  widgetSettings WidgetSettings?
+  emailSettings  EmailSettings?
+  dialogues      Dialogue[]
+  serviceGroups  ServiceGroup[]
+  services       Service[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model RoomCategory {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  basePrice   Float
+  capacity    Int       @default(2)
+  hotelId     String
+  hotel       Hotel     @relation(fields: [hotelId], references: [id])
+  tariffs     Tariff[]
+  bookings    Booking[]
+  images      String[]
+  maxGuests   Int       @default(2)
+  area        Float     @default(20)
+  bedType     String    @default("Двуспальная кровать")
+  viewType    String    @default("Вид на сад")
+  amenities   Json      @default("[]") // Stored as JSON
+  features    Json      @default("[]") // Stored as JSON
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Tariff {
+  id             String       @id @default(uuid())
+  name           String
+  description    String?
+  pricePerNight  Float
+  currency       String       @default("RUB")
+  validFrom      DateTime     @default(now())
+  validTo        DateTime     @default(now())
+  conditions     String[]
+  cancellationPolicy String?
+  mealPlan       String       @default("RO")
+  roomCategoryId String
+  roomCategory   RoomCategory @relation(fields: [roomCategoryId], references: [id])
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Guest {
+  id        String    @id @default(uuid())
+  name      String
+  email     String?
+  phone     String?
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Booking {
+  id             String       @id @default(uuid())
+  checkIn        DateTime
+  checkOut       DateTime
+  status         String       @default("confirmed")
+  totalPrice     Float
+  commission     Float        @default(0)
+  guestId        String
+  guest          Guest        @relation(fields: [guestId], references: [id])
+  roomCategoryId String
+  roomCategory   RoomCategory @relation(fields: [roomCategoryId], references: [id])
+  hotelId        String
+  hotel          Hotel        @relation(fields: [hotelId], references: [id])
+  source         String       @default("direct") // direct, lovable_ai, booking.com
+  channel        String       @default("website")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model AISettings {
+  id                   String   @id @default(uuid())
+  hotelId              String   @unique
+  hotel                Hotel    @relation(fields: [hotelId], references: [id])
+  globalPrompt         String
+  hotelPrompt          String
+  greeting             String
+  exampleDialogues     Json     @default("[]") // Array of { question, answer }
+  supportedLanguages   String[]
+  memoryEnabled        Boolean  @default(true)
+  maxDialoguesInMemory Int      @default(10)
+  bookingTriggerKeywords String[]
+  bookingInterruptMessage String
+  bookingUrl           String?
+  scenarios            Json     @default("[]") // Array of { name, prompt, keywords, isActive }
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model WidgetSettings {
+  id              String   @id @default(uuid())
+  hotelId         String   @unique
+  hotel           Hotel    @relation(fields: [hotelId], references: [id])
+  scriptCode      String
+  desktopPosition String   @default("bottom-right")
+  desktopOffsetX  Int      @default(20)
+  desktopOffsetY  Int      @default(20)
+  mobilePosition  String   @default("bottom-right")
+  mobileOffsetX   Int      @default(10)
+  mobileOffsetY   Int      @default(10)
+  primaryColor    String   @default("#FF6B35")
+  welcomeMessage  String   @default("Здравствуйте! Чем могу помочь?")
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model EmailSettings {
+  id                 String   @id @default(uuid())
+  hotelId            String   @unique
+  hotel              Hotel    @relation(fields: [hotelId], references: [id])
+  senderName         String
+  senderEmail        String
+  confirmationTemplate Json // { subject, body, isActive }
+  reminderTemplate     Json // { subject, body, isActive }
+  followUpTemplate     Json // { subject, body, isActive }
+  reminderDaysBefore Int      @default(3)
+  followUpDaysAfter  Int      @default(2)
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Dialogue {
+  id                  String   @id @default(uuid())
+  hotelId             String
+  hotel               Hotel    @relation(fields: [hotelId], references: [id])
+  guestName           String?
+  guestEmail          String?
+  channel             String   @default("website")
+  status              String   @default("active") // active, resolved, archived
+  isBookingInProgress Boolean  @default(false)
+  messages            Json     @default("[]") // Array of ChatMessage
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model ServiceGroup {
+  id        String   @id @default(uuid())
+  hotelId   String
+  hotel     Hotel    @relation(fields: [hotelId], references: [id])
+  name      String
+  isActive  Boolean  @default(true)
+  services  Service[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id            String       @id @default(uuid())
+  hotelId       String
+  hotel         Hotel        @relation(fields: [hotelId], references: [id])
+  name          String
+  description   String?
+  price         Float
+  currency      String       @default("RUB")
+  serviceType   String       @default("general") // general, dining, etc.
+  billingPeriod String       @default("per_use") // per_use, per_guest_per_day, per_room_per_day
+  isActive      Boolean      @default(true)
+  groupId       String?
+  group         ServiceGroup? @relation(fields: [groupId], references: [id])
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+}

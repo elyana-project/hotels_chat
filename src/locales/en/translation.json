@@ -16,7 +16,18 @@
     "done": "Done",
     "create": "Create",
     "cancel": "Cancel",
-    "refresh": "Refresh"
+    "download": "Download",
+    "loading": "Loading...",
+    "error": "Error",
+    "add": "Add",
+    "delete": "Delete",
+    "close": "Close",
+    "save": "Save",
+    "upload": "Upload",
+    "refresh": "Refresh",
+    "search": "Search",
+    "all": "All",
+    "guest": "Guest"
   },
   "menu": {
     "dashboard": "Dashboard",
@@ -26,7 +37,169 @@
     "requests": "Request History",
     "billing": "Billing",
     "referral": "Referral",
-    "settings": "Settings"
+    "settings": "Settings",
+    "hotel": "Hotel",
+    "rooms": "Rooms",
+    "hotelInfo": "General Info",
+    "dialogues": "Dialogues",
+    "aiSettings": "AI Settings",
+    "widget": "Widget",
+    "telegram": "Telegram"
+  },
+  "hotel": {
+    "info": {
+      "title": "General Info",
+      "notifications": {
+        "logoUploaded": "Logo Uploaded",
+        "dontForgetSave": "Don't forget to save changes",
+        "imageUploadError": "Failed to upload image",
+        "photosAdded": "Photos Added",
+        "photosAddedCount": "Added {{count}} photos",
+        "photosUploadError": "Failed to upload photos",
+        "hotelInfoLoadError": "Failed to load hotel info",
+        "hotelInfoUpdated": "Hotel info updated",
+        "saveError": "Failed to save changes",
+        "hotelNotFound": "Hotel not found"
+      },
+      "sections": {
+        "photos": {
+          "title": "Photos",
+          "description": "Upload hotel logo and photos",
+          "logo": "Logo",
+          "gallery": "Hotel Gallery"
+        },
+        "basic": {
+          "title": "Basic Information",
+          "hotelName": "Hotel Name",
+          "description": "Description",
+          "descriptionPlaceholder": "Tell about your hotel...",
+          "aiInfo": "Additional Info for AI",
+          "aiInfoPlaceholder": "Information that AI will use to answer...",
+          "aiInfoHelp": "This information will help the AI assistant answer guest questions"
+        },
+        "location": {
+          "title": "Location",
+          "country": "Country",
+          "city": "City",
+          "address": "Address"
+        },
+        "contacts": {
+          "title": "Contacts",
+          "phone": "Phone",
+          "email": "Email",
+          "website": "Website"
+        },
+        "checkInOut": {
+          "title": "Check-in and Check-out Time",
+          "checkIn": "Check-in from",
+          "checkOut": "Check-out until"
+        },
+        "commission": {
+          "title": "Commission",
+          "description": "Commission percentage from bookings",
+          "help": "Standard commission: 4%. Can be specified with tenths."
+        }
+      }
+    },
+    "aiSettings": {
+      "title": "AI Settings",
+      "notifications": {
+        "saved": "Settings Saved",
+        "savedDescription": "AI settings changes applied successfully.",
+        "saveError": "Failed to save settings",
+        "loadError": "Failed to load AI settings",
+        "loadErrorGeneric": "Error loading settings"
+      },
+      "tabs": {
+        "prompts": "Prompts",
+        "examples": "Dialogue Examples",
+        "scenarios": "Scenarios",
+        "settings": "Parameters"
+      },
+      "prompts": {
+        "global": {
+          "title": "Global Settings",
+          "adminBadge": "Admin",
+          "description": "Basic instructions for AI applied to all hotels",
+          "placeholder": "General instructions for AI...",
+          "note": "These settings are visible only to system administrators"
+        },
+        "hotel": {
+          "title": "Hotel Prompt",
+          "description": "Role and description of AI assistant for your hotel",
+          "roleDescription": "Role and context description",
+          "placeholder": "Describe the AI role and features of your hotel..."
+        },
+        "greeting": {
+          "title": "Greeting",
+          "description": "The first message the guest will see when opening the chat",
+          "placeholder": "Hello! How can I help you?",
+          "preview": "Preview:"
+        }
+      },
+      "examples": {
+        "title": "Dialogue Examples",
+        "description": "Show AI how to answer typical questions",
+        "add": "Add Example",
+        "exampleNumber": "Example #{{index}}",
+        "question": "Guest Question",
+        "questionPlaceholder": "What rooms do you have?",
+        "answer": "AI Answer",
+        "answerPlaceholder": "Detailed answer...",
+        "empty": "Add dialogue examples to train AI"
+      },
+      "scenarios": {
+        "title": "Communication Scenarios",
+        "description": "Configure AI behavior for different topics (Wedding, Corporate, etc.)",
+        "add": "Add Scenario",
+        "newScenarioName": "New Scenario",
+        "active": "Active",
+        "keywords": "Keywords",
+        "namePlaceholder": "Name (e.g. Wedding)",
+        "prompt": "Instruction (Prompt)",
+        "promptPlaceholder": "How AI should behave in this scenario...",
+        "enterToAdd": "Press Enter to add",
+        "empty": "Create scenarios for different services (Wedding, Corporate, SPA)"
+      },
+      "settings": {
+        "languages": {
+          "title": "Languages",
+          "description": "Supported languages"
+        },
+        "memory": {
+          "title": "Memory",
+          "description": "Dialogue context settings",
+          "enable": "Enable Memory",
+          "enableDescription": "AI will remember conversation context",
+          "messageCount": "Messages in memory: {{count}}",
+          "note": "More messages = better context, but higher cost"
+        },
+        "schedule": {
+          "title": "AI Schedule",
+          "description": "Configure days and hours when AI will answer automatically",
+          "days": "Days of week",
+          "startTime": "Start time",
+          "endTime": "End time",
+          "note": "Outside specified time AI will not answer automatically"
+        },
+        "delay": {
+          "title": "AI Response Delay",
+          "description": "AI will answer automatically if manager doesn't answer for specified time",
+          "enable": "Enable Delay",
+          "enableDescription": "Give manager time to answer first",
+          "waitTime": "Wait time: {{seconds}} sec",
+          "note": "If manager doesn't answer in this time, AI will answer automatically"
+        },
+        "booking": {
+          "title": "Booking",
+          "description": "Booking module settings and triggers",
+          "url": "Booking Module URL",
+          "urlNote": "AI will send this link when guest is ready to book",
+          "interruptMessage": "Interruption Message",
+          "interruptMessagePlaceholder": "Message when guest wants to ask a question during booking..."
+        }
+      }
+    }
   },
   "dashboard": {
     "title": "Dashboard",
@@ -76,7 +249,11 @@
     "startNewChat": "Start a new chat",
     "askQuestion": "Ask any question to the AI",
     "typeMessage": "Type your message...",
-    "noChats": "No chats"
+    "noChats": "No chats",
+    "yesterday": "Yesterday",
+    "today": "Today",
+    "manager": "Manager",
+    "aiAssistant": "AI Assistant"
   },
   "apiKeys": {
     "title": "API Keys",
@@ -152,5 +329,133 @@
     "profile": "Profile",
     "security": "Security",
     "notifications": "Notifications"
+  },
+  "widget": {
+    "title": "Widget",
+    "description": "Chat widget configuration for your site",
+    "copyCode": "Copy Code",
+    "copied": "Copied",
+    "notifications": {
+      "saved": "Settings saved",
+      "savedDescription": "Widget changes applied successfully",
+      "loadError": "Failed to load widget settings",
+      "saveError": "Failed to save widget settings",
+      "copiedDesc": "Widget code copied to clipboard",
+      "loadErrorGeneric": "Error loading settings"
+    },
+    "status": {
+      "title": "Widget Status",
+      "active": "Widget Active",
+      "activeDescription": "Chat is displayed on your website"
+    },
+    "code": {
+      "title": "Embed Code",
+      "instruction": "Add this code before the closing </body> tag"
+    },
+    "style": {
+      "title": "Appearance",
+      "primaryColor": "Primary Color",
+      "welcomeMessage": "Welcome Message"
+    },
+    "position": {
+      "title": "Position",
+      "desktop": "Desktop",
+      "mobile": "Mobile",
+      "position": "Position",
+      "bottomRight": "Bottom Right",
+      "bottomLeft": "Bottom Left",
+      "topRight": "Top Right",
+      "topLeft": "Top Left",
+      "offsetX": "Offset X: {{value}}px",
+      "offsetY": "Offset Y: {{value}}px"
+    },
+    "preview": {
+      "title": "Preview",
+      "widget": "Widget",
+      "openChat": "Open Chat",
+      "inputPlaceholder": "Type a message...",
+      "online": "Online",
+      "hotelName": "Barnhaus on Oka"
+    }
+  },
+  "telegram": {
+    "title": "Telegram",
+    "description": "Bot management and broadcasts",
+    "notifications": {
+      "copied": "Copied",
+      "tokenCopied": "Token copied to clipboard",
+      "tokenSaved": "Token saved",
+      "botConnected": "Bot successfully connected",
+      "broadcastSent": "Broadcast sent",
+      "broadcastSentCount": "Message sent to {{count}} subscribers"
+    },
+    "status": {
+      "connected": "Connected"
+    },
+    "botToken": {
+      "title": "Bot Token",
+      "instruction": "Get token from @BotFather in Telegram",
+      "label": "Bot Token",
+      "statusActive": "Bot is active and receiving messages"
+    },
+    "audience": {
+      "title": "Audience",
+      "description": "Bot subscribers statistics",
+      "subscribers": "Subscribers",
+      "activeMonthly": "Active Monthly",
+      "messagesToday": "Messages Today",
+      "growth": "+{{count}} this week"
+    },
+    "broadcast": {
+      "title": "Broadcast",
+      "description": "Send message to all bot subscribers",
+      "lastBroadcast": "Last Broadcast",
+      "recipients": "Recipients",
+      "delivered": "Delivered",
+      "create": "Create Broadcast"
+    },
+    "notificationsSettings": {
+      "title": "Notification Settings",
+      "description": "Automatic Telegram notifications",
+      "newBookings": "New Bookings",
+      "newBookingsDesc": "Notifications about new bookings",
+      "newMessages": "New Messages",
+      "newMessagesDesc": "Notifications about guest messages",
+      "cancellations": "Cancellations",
+      "cancellationsDesc": "Notifications about cancellations"
+    },
+    "broadcastDialog": {
+      "title": "New Broadcast",
+      "description": "Message will be sent to {{count}} subscribers",
+      "messageLabel": "Message Text",
+      "placeholder": "Enter broadcast text...",
+      "markdownNote": "Markdown supported: *bold*, _italic_, `code`",
+      "preview": "Preview:",
+      "warning": "Broadcast will be sent to all subscribers. This action cannot be undone.",
+      "send": "Send Broadcast"
+    }
+  },
+  "dialogues": {
+    "title": "Dialogues",
+    "filters": {
+      "channel": "Channel",
+      "allChannels": "All Channels",
+      "websiteChat": "Website Chat",
+      "ai": "AI Participation",
+      "allDialogues": "All Dialogues",
+      "withAi": "With AI",
+      "noAi": "Without AI"
+    },
+    "chips": {
+      "unread": "Unread",
+      "favorites": "Favorites",
+      "tg": "Telegram",
+      "website": "Site",
+      "withAi": "With AI",
+      "noAi": "No AI"
+    },
+    "empty": "No dialogues found",
+    "noMessages": "No messages",
+    "selectDialogue": "Select a dialogue from the list to start chatting"
   }
 }

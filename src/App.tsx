@@ -2,44 +2,49 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "@/hooks/useTheme";
-import { AppLayout } from "@/components/layout/AppLayout";
-import Landing from "./pages/Landing";
-import Dashboard from "./pages/Dashboard";
-import Models from "./pages/Models";
-import Chat from "./pages/Chat";
-import ApiKeys from "./pages/ApiKeys";
-import Requests from "./pages/Requests";
-import Billing from "./pages/Billing";
-import Referral from "./pages/Referral";
-import Settings from "./pages/Settings";
-import NotFound from "./pages/NotFound";
+import { AuthProvider } from "@/context/AuthContext";
+
+
+import { HotelLayout } from "@/components/layout/HotelLayout";
+
+// Hotel management pages
+import HotelRooms from "./pages/hotel/HotelRooms";
+import HotelInfo from "./pages/hotel/HotelInfo";
+import Dialogues from "./pages/Dialogues";
+import AISettings from "./pages/AISettings";
+import Widget from "./pages/Widget";
+import TelegramSettings from "./pages/TelegramSettings";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <ThemeProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/dashboard" element={<AppLayout><Dashboard /></AppLayout>} />
-            <Route path="/models" element={<Models />} />
-            <Route path="/chat" element={<AppLayout><Chat /></AppLayout>} />
-            <Route path="/api-keys" element={<AppLayout><ApiKeys /></AppLayout>} />
-            <Route path="/requests" element={<AppLayout><Requests /></AppLayout>} />
-            <Route path="/billing" element={<AppLayout><Billing /></AppLayout>} />
-            <Route path="/referral" element={<AppLayout><Referral /></AppLayout>} />
-            <Route path="/settings" element={<AppLayout><Settings /></AppLayout>} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </ThemeProvider>
+    <AuthProvider>
+      <ThemeProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              {/* Redirect root to Hotel Dialogues */}
+              <Route path="/" element={<Navigate to="/dialogues" replace />} />
+
+              {/* Hotel Management Routes */}
+              <Route path="/hotel" element={<Navigate to="/hotel/rooms" replace />} />
+              <Route path="/hotel/rooms" element={<HotelLayout><HotelRooms /></HotelLayout>} />
+              <Route path="/hotel/info" element={<HotelLayout><HotelInfo /></HotelLayout>} />
+              <Route path="/dialogues" element={<HotelLayout><Dialogues /></HotelLayout>} />
+              <Route path="/ai-settings" element={<HotelLayout><AISettings /></HotelLayout>} />
+              <Route path="/widget" element={<HotelLayout><Widget /></HotelLayout>} />
+              <Route path="/telegram" element={<HotelLayout><TelegramSettings /></HotelLayout>} />
+              <Route path="*" element={<Navigate to="/dialogues" replace />} />
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </ThemeProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 
